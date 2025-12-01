@@ -1,0 +1,78 @@
+.typingIndicator {
+  display: flex;
+  align-items: center;
+  margin: 5px 0 10px 10px;
+  font-size: 13px;
+  color: var(--grayWritingColor);
+  padding: 5px 10px;
+  max-width: fit-content;
+  background-color: rgba(var(--bs-gray-100-rgb), 0.5);
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.typingText {
+  margin-right: 5px;
+}
+
+.typingDots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.typingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--grayWritingColor);
+  margin-right: 3px;
+  animation: typingAnimation 1.5s infinite ease-in-out;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingAnimation {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode support */
+:global(body.dark) .typingIndicator {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .typingIndicator {
+    font-size: 12px;
+    margin-left: 5px;
+  }
+
+  .typingDot {
+    width: 5px;
+    height: 5px;
+  }
+}

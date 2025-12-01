@@ -1,0 +1,50 @@
+.authContainer {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3ac568 0%, #2b9a4f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+:global(.dark) .authContainer {
+  background: linear-gradient(135deg, #2b9a4f 0%, #1c6634 100%);
+}
+
+.authBox {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+:global(.dark) .authBox {
+  background: rgba(33, 33, 33, 0.95);
+  color: #fff;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #3ac568;
+  margin-bottom: 1.5rem;
+}
+
+:global(.dark) .title {
+  color: #4dd37b;
+}

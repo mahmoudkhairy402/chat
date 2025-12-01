@@ -1,0 +1,177 @@
+.registerContainer {
+  min-height: calc(100vh - 66px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: var(--mainFontFamily);
+}
+
+.registerBox {
+  background-color: var(--body);
+  color: var(--text_white);
+  border-radius: 6px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.registerBox h2 {
+  font-size: 25px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+
+
+.formGroup {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.formGroup input {
+  width: 100%;
+  border-radius: 6px !important;
+  transition: 0.1s;
+  padding: 1rem;
+  background-color: var(--text_white);
+  border: 0;
+  color: var(--text_black);
+  transition: 0.3s;
+}
+
+.formGroup input::placeholder {
+  opacity: 0.7;
+  font-size: 14px;
+  color: var(--grayWritingColor);
+}
+
+.formGroup input:focus {
+  outline: none;
+  box-shadow: none;
+  border: 1px solid var(--light-blue) !important;
+  background-color: var(--text_white);
+  caret-color: var(--grayWritingColor);
+  color: var(--text_black);
+}
+
+.errorInput {
+  border-color: #ff4d4f !important;
+}
+
+.errorText {
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+}
+
+.passwordRequirements {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: var(--body-lighter);
+  border-radius: 6px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.passwordRequirements p {
+  margin: 0 0 10px 0;
+  color: var(--text-secondary, #888);
+  font-weight: 500;
+}
+
+.passwordRequirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.passwordRequirements li {
+  margin: 8px 0;
+  color: var(--text-secondary, #888);
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.passwordRequirements li::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  background-color: rgba(255, 77, 79, 0.2);
+  border-radius: 50%;
+  position: relative;
+}
+
+.passwordRequirements li.valid {
+  color: var(--success-color, #52c41a);
+}
+
+.passwordRequirements li.valid::before {
+  background-color: rgba(82, 196, 26, 0.2);
+}
+
+.passwordRequirements li::after {
+  content: "✕";
+  position: absolute;
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.passwordRequirements li.valid::after {
+  content: "✓";
+  color: #52c41a;
+}
+
+.registerButton {
+  width: 100%;
+  padding: 12px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.registerButton:hover {
+  background-color: #357abd;
+}
+
+.registerButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.login {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+}
+
+.login a {
+  color: #4a90e2;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.login a:hover {
+  text-decoration: underline;
+}
+
+.errorMessage {
+  color: #ff4d4f;
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #fff1f0;
+  border: 1px solid #ffccc7;
+  border-radius: 4px;
+}

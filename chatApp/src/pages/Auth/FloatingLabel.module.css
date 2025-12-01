@@ -1,0 +1,103 @@
+/* Floating Label Styles */
+.inputGroup {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.inputField {
+  width: 100%;
+  padding: 15px;
+  border-radius: 6px !important;
+  transition: 0.1s;
+  background-color: var(--text_white);
+  border: 0;
+  color: var(--text_black);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.inputField:focus {
+  outline: none;
+  box-shadow: none;
+  border: 1px solid var(--light-blue) !important;
+  background-color: var(--text_white);
+  caret-color: var(--grayWritingColor);
+  color: var(--text_black);
+}
+
+.floatingLabel {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--placeholder-color, #888);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.inputField:focus + .floatingLabel,
+.inputField:not(:placeholder-shown) + .floatingLabel {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  background-color: var(--text_white);
+  padding: 0 5px;
+  color: var(--blue);
+  z-index: 1;
+  font-weight: 500;
+}
+
+/* Error state */
+.inputField.error {
+  border: 1px solid #ff4d4f !important;
+}
+
+.inputField.error:focus {
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
+}
+
+.errorMessage {
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Dark mode support */
+:global(.dark-theme) .inputField {
+  background-color: var(--body-darker, #2a2a2a);
+  color: var(--text_white, #e0e0e0);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+:global(.dark-theme) .inputField:focus + .floatingLabel,
+:global(.dark-theme) .inputField:not(:placeholder-shown) + .floatingLabel {
+  background-color: var(--body-darker, #2a2a2a);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes validationSuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
